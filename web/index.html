@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="appkeeper-token" content="__APPKEEPER_TOKEN__">
+<meta name="description" content="Keeps your own apps running on this Mac around the clock.">
+<title>AppKeeper</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<script src="theme.js"></script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="shell">
+  <header class="topbar">
+    <span class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0b0c0c"/><circle cx="16" cy="16" r="9.5" fill="none" stroke="#b8f5d0" stroke-width="3"/><path d="M16 10v6.5l4 2.5" stroke="#b8f5d0" stroke-width="3" fill="none" stroke-linecap="round"/></svg><b>AppKeeper</b></span>
+    <nav class="nav" aria-label="Main">
+      <button type="button" id="appsnav" aria-pressed="true">Apps</button>
+      <button type="button" id="macnav" aria-pressed="false">Mac health</button>
+    </nav>
+    <button type="button" class="theme-btn" id="theme-btn">
+      <svg class="ic ic-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 14.5A8 8 0 0 1 9.5 4.5a8 8 0 1 0 10 10z"/></svg>
+      <svg class="ic ic-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6L7 7M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"/></svg>
+    </button>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <div id="banner" class="banner" role="status" hidden></div>
+    <div id="view-apps">
+    <header class="page-head">
+      <div>
+        <h1 id="headline">AppKeeper</h1>
+        <div class="facts" id="host"><span>Connecting…</span></div>
+      </div>
+      <div class="head-actions">
+        <button class="btn" id="restartall" type="button">Restart all</button>
+        <button class="btn pri" id="add" type="button">Add app</button>
+      </div>
+    </header>
+
+    <div class="board">
+      <section class="panel apps" aria-label="Apps">
+        <div class="list-head">
+          <div class="tabs" id="tabs" role="group" aria-label="Show"><button type="button" data-f="all" aria-pressed="true">All <b class="count" data-count="all">0</b></button><button type="button" data-f="running" aria-pressed="false">Running <b class="count" data-count="running">0</b></button><button type="button" data-f="attn" aria-pressed="false">Attention <b class="count" data-count="attn">0</b></button><button type="button" data-f="stopped" aria-pressed="false">Stopped <b class="count" data-count="stopped">0</b></button></div>
+          <input id="q" type="search" placeholder="Find an app" aria-label="Find an app" autocomplete="off">
+        </div>
+        <div class="row hd" aria-hidden="true"><span class="app">App</span><span class="st">Status</span><span class="day"><span>Last 24 hours</span><span>Now</span></span><span class="cpu">CPU</span><span class="mem">Memory</span><span class="rs" title="Automatic restarts in the last 24 hours">Restarts</span><span class="act">Actions</span></div>
+        <div id="rows"><div class="empty">Loading…</div></div>
+      </section>
+      <div class="drawer" id="drawer" hidden>
+        <section class="panel" aria-labelledby="lt">
+          <div class="panel-head">
+            <div class="dt"><h2 id="lt">Logs</h2><span class="mono" id="lc"></span><span class="mono" id="lp"></span></div>
+            <div class="tools">
+              <button class="btn btn-small" id="eo" type="button" aria-pressed="false">Errors only</button>
+              <button class="btn btn-small sel" id="follow" type="button" aria-pressed="true">Follow</button>
+              <button class="btn btn-small" id="edit" type="button">Edit app</button>
+              <button class="btn btn-small btn-round" id="close" type="button" aria-label="Close logs">×</button>
+            </div>
+          </div>
+          <pre class="log" id="log" tabindex="0"></pre>
+        </section>
+        <section class="panel" aria-labelledby="evhead"><div class="panel-head"><h2 id="evhead">Events</h2></div><ul class="ev" id="ev"></ul></section>
+      </div>
+      <section class="panel jewel mac-side" aria-labelledby="machead">
+        <h2 id="machead">This Mac</h2>
+        <div class="vitals" id="vitals"></div>
+        <dl class="kv" id="figs"></dl>
+        <button class="btn" id="macbtn" type="button">Open Mac health</button>
+      </section>
+    </div>
+
+    </div>
+
+    <div id="view-mac" hidden>
+      <header class="page-head"><div>
+        <h1 id="m-headline">Checking your Mac</h1>
+        <div class="facts" id="m-host"></div>
+      </div></header>
+      <div class="banner warn" id="m-error" role="status" hidden></div>
+      <ul class="issues" id="m-issues" hidden></ul>
+      <div class="health" id="m-body" hidden>
+        <section class="panel jewel h-mem" aria-labelledby="mh1">
+          <div class="panel-head"><h2 id="mh1">Memory</h2><span class="state" id="m-press" hidden></span></div>
+          <p class="figure" id="m-mem"></p>
+          <div id="m-split"></div>
+        </section>
+        <section class="panel h-cpu" aria-labelledby="mh2">
+          <div class="panel-head"><h2 id="mh2">CPU</h2></div>
+          <p class="figure" id="m-cpu"></p>
+          <ul class="cores" id="m-cores" aria-label="Percent busy, by core"></ul>
+          <p class="note" id="m-load"></p>
+        </section>
+        <section class="panel h-hist" aria-labelledby="mh4">
+          <div class="panel-head"><h2 id="mh4">Over time</h2><div class="pick" role="group" aria-label="Time range"><button type="button" data-hours="1" aria-pressed="true">Last hour</button><button type="button" data-hours="24" aria-pressed="false">24 hours</button></div></div>
+          <div class="charts"><div><h3>CPU busy</h3><div class="chart-box" id="m-hcpu"></div></div><div><h3>Memory in use</h3><div class="chart-box" id="m-hmem"></div></div></div>
+          <p class="note" id="m-hnote" hidden>History has just started. It fills in while AppKeeper runs and keeps the last 24 hours.</p>
+          <details class="table-view"><summary>View as table</summary><table><thead><tr><th>Time</th><th>CPU busy</th><th>Memory in use</th></tr></thead><tbody id="m-htable"></tbody></table></details>
+        </section>
+        <section class="panel h-use" aria-labelledby="mh5">
+          <div class="panel-head"><h2 id="mh5">What’s using it</h2><div class="pick" role="group" aria-label="Sort by"><button type="button" data-sort="mem" aria-pressed="true">Memory</button><button type="button" data-sort="cpu" aria-pressed="false">CPU</button></div></div>
+          <table class="top"><thead><tr><th>App</th><th class="t-bar"><span class="vh">Share</span></th><th>Memory</th><th>CPU</th></tr></thead><tbody id="m-top"></tbody></table>
+          <p class="note">Memory is approximate, since an app’s processes share some of it. CPU is the share of the whole Mac.</p>
+        </section>
+        <div class="h-rest">
+        <section class="panel " aria-labelledby="mh3">
+          <div class="panel-head"><h2 id="mh3">Battery health</h2><span class="state" id="m-condition" hidden></span></div>
+          <p class="figure" id="m-batt"></p>
+          <dl class="kv" id="m-battfigs"></dl>
+        </section>
+        <section class="panel " aria-labelledby="mh6">
+          <div class="panel-head"><h2 id="mh6">Storage, heat and network</h2></div>
+          <div id="m-disk"></div>
+          <dl class="kv" id="m-facts"></dl>
+        </section>
+        </div>
+        <section class="panel h-up" aria-labelledby="mh7">
+          <div class="panel-head"><h2 id="mh7">Can this Mac stay up 24×7?</h2></div>
+          <div class="checks" id="macitems"><p class="muted">Checking…</p></div>
+        </section>
+      </div>
+    </div>
+
+    <footer class="foot" id="foot"></footer>
+  </main>
+</div>
+
+<dialog id="appdlg" aria-labelledby="formtitle">
+  <form id="appform" method="dialog" novalidate>
+    <h2 id="formtitle">Add app</h2>
+    <div class="formerr" id="formerr" hidden></div>
+    <label class="fld"><span>Name</span><input id="f-name" required placeholder="My API"></label>
+    <label class="fld"><span>Folder</span><input id="f-dir" required placeholder="~/code/my-api" class="mono" autocomplete="off" spellcheck="false"></label>
+    <label class="fld"><span>Command</span><input id="f-run" required placeholder="npm run start   or   .venv/bin/python app.py" class="mono" autocomplete="off" spellcheck="false"></label>
+    <label class="fld"><span>Link to open <i>(optional)</i></span><input id="f-link" type="url" placeholder="http://localhost:3000" class="mono" spellcheck="false"></label>
+    <div class="fld"><span>Health check</span>
+      <div class="hc">
+        <select id="f-hkind" aria-label="Health check type"><option value="none">None (process alive is enough)</option><option value="url">URL answers</option><option value="port">Port is open</option></select>
+        <input id="f-hval" class="mono" aria-label="Health check URL or port" spellcheck="false">
+      </div>
+    </div>
+    <div class="fld"><span>If it stops</span>
+      <div class="seg" role="radiogroup" aria-label="Restart policy">
+        <label><input type="radio" name="restart" value="always" checked><i>Always restart</i></label>
+        <label><input type="radio" name="restart" value="on-crash"><i>Only on crash</i></label>
+        <label><input type="radio" name="restart" value="never"><i>Never</i></label>
+      </div>
+    </div>
+    <label class="chk"><input type="checkbox" id="f-login" checked> <span>Start at login<small>Comes back by itself after the Mac restarts</small></span></label>
+    <details>
+      <summary>Advanced</summary>
+      <label class="fld"><span>Env file <i>(loaded before the command, e.g. .env)</i></span><input id="f-envfile" class="mono" placeholder=".env" spellcheck="false"></label>
+      <label class="fld"><span>Environment variables <i>(one NAME=value per line)</i></span><textarea id="f-env" rows="3" class="mono" placeholder="PORT=3000&#10;NODE_ENV=production" spellcheck="false"></textarea></label>
+      <label class="chk"><input type="checkbox" id="f-login-shell"> <span>Use login shell<small>Loads ~/.zprofile first. Only needed if the command depends on it.</small></span></label>
+    </details>
+    <div class="formbtns">
+      <button class="btn dng" id="f-delete" type="button" hidden>Delete app</button>
+      <span class="grow"></span>
+      <button class="btn" id="f-cancel" type="button">Cancel</button>
+      <button class="btn" id="f-saveonly" type="button">Save only</button>
+      <button class="btn pri" id="f-save" type="submit">Save and start</button>
+    </div>
+  </form>
+</dialog>
+
+<div id="tip" class="tip" hidden></div>
+<div id="toast" class="toast" role="alert" hidden></div>
+<script src="mac.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

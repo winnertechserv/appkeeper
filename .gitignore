@@ -1,0 +1,22 @@
+node_modules/
+.DS_Store
+*.log
+/tmp/
+/.appkeeper-dev/
+
+# Personal AppKeeper data (it normally lives in ~/.appkeeper, outside this folder)
+/apps.yaml
+/settings.json
+/state.json
+/events.jsonl
+/mac-history.json
+
+# Secrets and editor files
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.claude/
+.vscode/
+.idea/

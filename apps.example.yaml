@@ -1,0 +1,42 @@
+# AppKeeper apps. Edit by hand or from the dashboard (saving from the
+# dashboard rewrites this file and drops comments).
+#
+# Each app:
+#   id              lowercase letters, numbers, dashes (used for the log file name)
+#   name            what the dashboard shows
+#   dir             folder to run the command in (keep code out of ~/Desktop,
+#                   ~/Documents and ~/Downloads: macOS blocks background apps there)
+#   run             the command, exactly as you'd type it in Terminal
+#   link            optional page to open from the dashboard
+#   health          optional URL that should answer (any status below 400 is healthy)
+#   port            optional port that should be open (use instead of health)
+#   restart         always | on-crash | never           (default: always)
+#   start_at_login  true | false                        (default: true)
+#   env_file        optional file loaded before the command, e.g. .env
+#   env             optional variables, one "NAME: value" per line
+
+apps:
+  - id: hello
+    name: Hello demo
+    dir: {{APPKEEPER_DIR}}/examples
+    run: node hello-server.js
+    link: http://localhost:8765
+    health: http://localhost:8765/health
+    restart: always
+    start_at_login: true
+
+  # Examples, remove the "#" to use:
+  #
+  # - id: my-web
+  #   name: My Next.js site
+  #   dir: ~/code/my-web
+  #   run: npm run start
+  #   link: http://localhost:3000
+  #   health: http://localhost:3000
+  #   env_file: .env.local
+  #
+  # - id: price-tracker
+  #   name: Price tracker
+  #   dir: ~/code/tracker
+  #   run: .venv/bin/python tracker.py
+  #   restart: on-crash

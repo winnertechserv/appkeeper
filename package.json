@@ -1,0 +1,47 @@
+{
+  "name": "appkeeper",
+  "version": "0.1.0",
+  "description": "A small always-on dashboard that keeps your Mac's 24x7 apps running with launchd: start, stop, restart, health checks and logs.",
+  "license": "MIT",
+  "homepage": "https://iamabhinav.web.app/appkeeper",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/winnertechserv/appkeeper.git"
+  },
+  "bugs": "https://github.com/winnertechserv/appkeeper/issues",
+  "bin": {
+    "appkeeper": "bin/appkeeper.js"
+  },
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "APPKEEPER_BACKEND=dev node src/server.js",
+    "test": "node --test test/*.test.js",
+    "test:mac": "APPKEEPER_IT=1 node --test test/launchd-real.it.js"
+  },
+  "engines": {
+    "node": ">=18.17"
+  },
+  "os": [
+    "darwin",
+    "linux"
+  ],
+  "keywords": [
+    "macos",
+    "launchd",
+    "process-manager",
+    "dashboard",
+    "supervisor",
+    "uptime"
+  ],
+  "files": [
+    "bin",
+    "src",
+    "web",
+    "examples",
+    "apps.example.yaml",
+    "install.sh",
+    "README.md",
+    "LICENSE"
+  ]
+}
