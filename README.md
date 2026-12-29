@@ -257,6 +257,11 @@ Layout: `src/server.js` (HTTP + live updates), `src/hub.js` (status, health chec
 crash loops, actions), `src/backends/launchd.js` (plists and `launchctl`),
 `src/backends/dev.js`, `src/config.js` + `src/yaml.js` (apps.yaml), `web/` (the page).
 
+## Contributing
+
+Bug reports and pull requests are welcome. Start with [CONTRIBUTING.md](CONTRIBUTING.md), and report
+security problems privately as [SECURITY.md](SECURITY.md) describes.
+
 ## License
 
-MIT
+[MIT](LICENSE). AppKeeper isn't affiliated with Apple. Mac, macOS and Safari are trademarks of Apple Inc.
